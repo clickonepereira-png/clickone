@@ -39,10 +39,10 @@ form?.addEventListener("submit", e => {
 
 // Video facades: nothing loads from YouTube/Instagram until the visitor clicks (keeps the page fast).
 document.querySelectorAll(".vid[data-yt],.vid[data-ig]").forEach(v => {
-  if (v.dataset.yt) v.style.backgroundImage = `linear-gradient(transparent 40%,rgba(11,31,58,.9)),url(https://i.ytimg.com/vi/${v.dataset.yt}/hqdefault.jpg)`, v.style.backgroundSize = "cover", v.style.backgroundPosition = "center";
+  if (v.dataset.yt) v.style.backgroundColor = "#0b1f3a", v.style.backgroundImage = `linear-gradient(transparent 40%,rgba(11,31,58,.9)),url(https://i.ytimg.com/vi/${v.dataset.yt}/hqdefault.jpg)`, v.style.backgroundSize = "cover", v.style.backgroundPosition = "center";
   v.addEventListener("click", () => {
     const src = v.dataset.yt ? `https://www.youtube-nocookie.com/embed/${v.dataset.yt}?autoplay=1&rel=0`
                              : `https://www.instagram.com/reel/${v.dataset.ig}/embed/`;
-    v.outerHTML = `<iframe class="vid" src="${src}" title="Video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" style="border:0;background:#000"></iframe>`;
+    const ar = getComputedStyle(v).aspectRatio; v.outerHTML = `<iframe class="vid" style="aspect-ratio:${ar};border:0;background:#000" src="${src}" title="Video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
   });
 });
