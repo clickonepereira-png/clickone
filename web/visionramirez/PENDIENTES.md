@@ -1,11 +1,12 @@
 # Qué falta / qué confirmar antes de publicar
 
 ## Confirmar con el Dr. Ramírez (cifras y afirmaciones)
-- [ ] **Años de experiencia:** el prototipo dice 36; el sitio actual dice "más de 20". Debe quedar una sola cifra en todo el sitio.
+- [x] **Años de experiencia:** 36 años (confirmado por el cliente). Al migrar, reemplazar el "más de 20 años" del sitio actual en todas las páginas.
 - [ ] **Cirugía de la que fue pionero** y desde qué año (hoy: excimer láser). ¿Hubo otra tecnología pionera?
 - [ ] **"Únicos en Latinoamérica" (Wavefront):** el sitio actual lo afirma; la página "Cirugía refractiva" antigua nombra el láser *Allegretto* y la actual el *Wavelight EX500*. Dejar solo el vigente.
 - [ ] **Lasek vs. Streamlight:** unas páginas dicen Lasek y la de Lasik dice Streamlight para la misma técnica de superficie.
 - [ ] **Gotas para presbicia:** revisar redacción médica (tiempos 15–30 min / 10 h, rango 40–65 años) y el nombre del Dr. Vejarano.
+- [ ] **Preguntas frecuentes:** el Dr. Ramírez debe revisar las respuestas (están redactadas con información de su sitio y criterios generales). Los textos entre corchetes [Confirmar …] no se publican en los datos para Google hasta resolverlos: duración de la primera cita, precios y medios de pago, EPS/prepagada, duración y molestias de la cirugía, cronograma de controles.
 - [ ] **Recuperación y molestias** de cada cirugía (no están en el sitio; no se inventan).
 - [ ] **Correo del Dr.:** el sitio tiene `oramirezpe@` en Contacto y `oramirezp@` en presbicia. Se usa solo `citas@visionramirez.com`.
 - [ ] **Baerveldt:** el sitio escribe "Baerverlt".
