@@ -135,3 +135,33 @@ document.querySelectorAll(".gal-wrap").forEach(w => {
   w.querySelector(".next")?.addEventListener("click", () => go(1));
   g.addEventListener("keydown", e => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); });
 });
+
+/* ---------- Simulador de visión ---------- */
+const SIM = {
+  miopia:{far:"6px",near:"0px",cap:"<b>Miopía.</b> Lo lejano se ve borroso y lo cercano, nítido. Pasa cuando la luz enfoca antes de la retina. El láser Excimer remodela la córnea para que enfoque donde debe.",cta:"Cirugía láser refractiva (Lasik)"},
+  hipermetropia:{far:"1.5px",near:"4px",cap:"<b>Hipermetropía.</b> Cuesta ver de cerca y, con esfuerzo, también de lejos; puede dar dolor de cabeza y cansancio. La luz enfoca detrás de la retina.",cta:"Cirugía láser refractiva (Lasik)"},
+  astigmatismo:{far:"1.5px",near:"1px",gh:.5,gy:"7px",nsh:"0 4px 0 rgba(20,38,59,.35)",cap:"<b>Astigmatismo.</b> La córnea es ovalada, como un balón de fútbol americano, y las imágenes se ven dobles o estiradas.",cta:"Cirugía láser refractiva (Lasik)"},
+  presbicia:{far:"0px",near:"5px",cap:"<b>Presbicia.</b> Desde los 40, el lente interno del ojo se endurece y cuesta leer de cerca. Hay láser, lentes multifocales y un manejo no quirúrgico con gotas.",cta:"Presbicia (vista cansada)"},
+  catarata:{far:"2.5px",near:"2.5px",ct:.72,br:1.1,sp:.5,gl:.6,cap:"<b>Catarata.</b> El lente natural se opaca como un vidrio empañado: neblina y deslumbramiento. Se reemplaza por un lente nuevo en una cirugía de unos 15 minutos, sin puntos.",cta:"Catarata"},
+  queratocono:{far:"3px",near:"3px",gh:.45,gx:"6px",gy:"-6px",nsh:"3px -3px 0 rgba(20,38,59,.35)",cap:"<b>Queratocono.</b> La córnea se debilita y se abomba como un cono: la visión se distorsiona y la fórmula cambia seguido. Se puede frenar con Cross Linking.",cta:"Queratocono / Cross Linking"}
+};
+const AFTER = {far:"0px",near:"0px",gh:0,gx:"0px",gy:"0px",ct:1,br:1,sp:0,gl:0,nsh:"none"};
+document.querySelectorAll(".sim").forEach(root => {
+  const stage = root.querySelector(".sim-stage"), cap = root.querySelector("[data-cap]"), cta = root.querySelector("[data-simcta]");
+  const badge = root.querySelector("[data-badge]"), sw = root.querySelector(".sw");
+  let cond = root.dataset.sim || "miopia", when = "before";
+  const apply = () => {
+    const c = { ...AFTER, ...(when === "before" ? SIM[cond] : {}) };
+    const set = (k, v) => stage.style.setProperty(k, v);
+    set("--far", c.far); set("--near", c.near); set("--gh", c.gh); set("--gx", c.gx); set("--gy", c.gy);
+    set("--ct", c.ct); set("--br", c.br); set("--sp", c.sp); set("--gl", c.gl); set("--nsh", c.nsh);
+    badge.textContent = when === "before" ? "Hoy" : "Con tratamiento";
+    cap.innerHTML = when === "before" ? SIM[cond].cap : "<b>Con el tratamiento adecuado</b>, la imagen se enfoca. El Dr. Ramírez define en la valoración qué opción te corresponde y qué resultado es realista en tu caso.";
+    cta.dataset.cita = SIM[cond].cta;
+    root.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === cond));
+    sw.dataset.v = when; sw.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === when));
+  };
+  root.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => { cond = b.dataset.c; when = "before"; apply(); }));
+  sw.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { when = b.dataset.v; apply(); }));
+  apply();
+});
